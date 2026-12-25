@@ -1,0 +1,46 @@
+---
+title: "Agent on Guard: Self-Improving Runtime Intervention for Robust Robotic Manipulation"
+date: 2026-12-25
+type: paper
+status: reading
+tags: [paper, deep-reading]
+authors: [Gengming Cui, Mingfei Han, Jiawei Zhang, Mozheng Liao, Yunkai Guo, Minghao Jin, Tingwen Du, Salman Khan, Xiaojun Chang, Zhihui Li]
+venue: "LeapWing AI Technical Report / arXiv"
+year: 2026
+arxiv: "2611.30101v1"
+code: ""
+related_project: "动态环境下的机器人操作与 Agent Learning"
+---
+
+# Agent on Guard
+
+## 0. 阅读状态与来源
+
+- [原文](https://arxiv.org/html/2611.30101v1) · [PDF](https://arxiv.org/pdf/2611.30101v1) · [[泛读调研笔记]]。2026-11-23 预印本。中国科学技术大学、LeapWing AI、MBZUAI、中科院自动化所。
+- 材料在 study-plan/papers/2611.30101v1-agent-guard-self-improving-runtime。PDF 14 页，SHA-256 为 a7d64fd23d15960e97d21f58d3628c8a600e4f601b88f1b17e9e9c5b06c2c5fa。核对 PDF 水印、正文源码及图表。未核实官方实现、专用权重或训练轨迹发布，未复现。
+- 本次带读到动机，独立复述待查。后续按 §3 图 2 看控制权流转，§3.1 式 1 区分观测与实际接管时刻，§3.2–3.3 看程序修订、交还与共享经验冻结，§4.2 图 3 走钥匙案例，§4 表 1–4 和图 6–8 核对迁移、代价与消融。最后对照 RESCUE 及双罐决策证据。
+
+## 1. 研究问题与边界
+
+![[AoG-fig01.png]]
+
+图 1a 左侧展示分类、叠积木和补数字任务的物理结果，中间是规划器协调介入、恢复和交还，右侧是观察、推理、接管和交还的时间关系。下方 b、c 分别汇总在线代价与任务表现。表 3 的在线代价不含开发迭代。
+
+作者在 §1–2 对 Physical RSI 1.0、EmbodiedEvo 和 ASPIRE 的比较着重于决策何时可以改。真实状态会在推理中发生变化，恢复动作也消耗后续预算。作者因此联合修改控制分配与恢复程序，检查修复后原策略能否继续推进。§3.2 允许保留控制直至结束，交还取决于后续子目标前提。
+
+### 本课题的判断与待核证据
+
+双罐 D18 的补抓工具调用后结束回合。它支持特定状态下补抓有用，未检验交还。先撤下“按剩余时间选择是否检查或接管”“根据后续进展修订恢复流程”的独立新意。后续核对同状态分支对经验更新是否有额外价值，需要比较同预算完整轨迹更新和简单规则。未找到完全相同的主张不等于创新已成立。
+
+§4.3 图 7 的源任务选择声称见附录 C。v1 源码 sec/04_experiments_gm.tex 第 368 行指向它，main.tex 第 68 行注释了附录引用，源码包未见对应文件。PDF 第 14 页止于参考文献。作者报告的迁移增益可以引用，具体配对与选取依据未核。
+
+> [!info]- 12 月 25 日补查（UTC，计数为返回文本含链接标题行，含重复，索引截断量未知）
+> 项目名、原文与邻近方法补查未定位独立附录或官方仓库。多次返回原作或聚合页，未用于证明不存在后续工作。
+> 08:20:00 网页 · 12 · `"Agent on Guard" "2611.30101" github official code AoG robotic manipulation authors`
+> 08:20:00 网页 · 8 · `"Agent on Guard" robotic interventions manipulation "handover" after:2026-11-24 arxiv inspection intervention learning`
+> 08:20:00 网页 · 0 · `site:arxiv.org after:2026-12-20 "robot" "intervention" self-improving runtime robot manipulation recovery handover inspect`
+> 08:21:09 网页 · 0 · `"Agent on Guard" "Gengming Cui" robot "Appendix C" site:github.com OR site:github.io OR site:leapwing.ai`
+> 08:21:09 网页 · 2 · `"Agent on Guard" 机器人 接管 自我改进 中国科大 site:zhihu.com OR site:linux.do OR site:github.com`
+> 08:21:09 网页 · 0 · `site:arxiv.org "RoboDoctor" robot recovery handover failure mode experience Zetta embodied manipulation`
+> 08:20:00 文献 · 12 · `counterfactual branches learn whether to gather additional observation embodied manipulation intervention recovery time cost robotic policy verification`
+> 08:21:09 文献 · 12 · `"Agent on Guard" "recovery" inspection counterfactual intervention collaboration policy switching opportunity cost resumption frozen robot agents`
